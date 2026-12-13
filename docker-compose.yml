@@ -1,0 +1,21 @@
+# Lancement de MongoDB et Redis pour le projet
+# Commande : docker-compose up -d
+services:
+  mongodb:
+    image: mongo:7
+    container_name: nosql_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      # dossier du projet monté dans le conteneur pour lancer les scripts avec mongosh
+      - ./mongodb:/scripts
+
+  redis:
+    image: redis:7
+    container_name: nosql_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  mongo_data:

@@ -21,7 +21,7 @@ function rechercher(texte) {
   const resultats = db.cours.find(
     { $text: { $search: texte } },
     { titre: 1, niveau: 1, tags: 1, score: { $meta: "textScore" } }
-  ).sort({ score: { $meta: "textScore" } }).limit(5).toArray();
+  ).sort({ score: { $meta: "textScore" }, _id: 1 }).limit(5).toArray();  // _id départage les égalités
 
   print("Nombre de cours trouvés : " + db.cours.countDocuments({ $text: { $search: texte } }));
   resultats.forEach(r => printjson(r));

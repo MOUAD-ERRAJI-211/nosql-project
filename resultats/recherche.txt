@@ -37,16 +37,6 @@ Nombre de cours trouvés : 12
   score: 3.85
 }
 {
-  _id: 52,
-  titre: 'Visualisation de données : cours complet',
-  niveau: 'avance',
-  tags: [
-    'visualisation de données',
-    'théorie'
-  ],
-  score: 3.840909090909091
-}
-{
   _id: 50,
   titre: 'Visualisation de données : mise en pratique',
   niveau: 'intermediaire',
@@ -55,6 +45,16 @@ Nombre de cours trouvés : 12
     'certification',
     'projet',
     'pratique'
+  ],
+  score: 3.840909090909091
+}
+{
+  _id: 52,
+  titre: 'Visualisation de données : cours complet',
+  niveau: 'avance',
+  tags: [
+    'visualisation de données',
+    'théorie'
   ],
   score: 3.840909090909091
 }
@@ -85,6 +85,17 @@ Nombre de cours trouvés : 4
   score: 3.85
 }
 {
+  _id: 5,
+  titre: 'Apprentissage automatique : mise en pratique',
+  niveau: 'intermediaire',
+  tags: [
+    'apprentissage automatique',
+    'pratique',
+    'projet'
+  ],
+  score: 3.840909090909091
+}
+{
   _id: 34,
   titre: 'Apprentissage automatique : niveau avancé',
   niveau: 'avance',
@@ -96,31 +107,9 @@ Nombre de cours trouvés : 4
   ],
   score: 3.840909090909091
 }
-{
-  _id: 5,
-  titre: 'Apprentissage automatique : mise en pratique',
-  niveau: 'intermediaire',
-  tags: [
-    'apprentissage automatique',
-    'pratique',
-    'projet'
-  ],
-  score: 3.840909090909091
-}
 
 --- Recherche : docker -avancé ---
 Nombre de cours trouvés : 2
-{
-  _id: 75,
-  titre: 'Docker et conteneurs : projets guidés',
-  niveau: 'intermediaire',
-  tags: [
-    'docker et conteneurs',
-    'théorie',
-    'examen'
-  ],
-  score: 1.9204545454545454
-}
 {
   _id: 48,
   titre: 'Docker et conteneurs : mise en pratique',
@@ -130,6 +119,17 @@ Nombre de cours trouvés : 2
     'certification',
     'pratique',
     'carrière'
+  ],
+  score: 1.9204545454545454
+}
+{
+  _id: 75,
+  titre: 'Docker et conteneurs : projets guidés',
+  niveau: 'intermediaire',
+  tags: [
+    'docker et conteneurs',
+    'théorie',
+    'examen'
   ],
   score: 1.9204545454545454
 }

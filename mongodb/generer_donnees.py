@@ -119,7 +119,13 @@ def generer_cours():
     cours = []
     parametres = {}
     for numero, (sujet, suffixe) in enumerate(choisis, start=1):
-        niveau = random.choice(NIVEAUX)
+        # le niveau doit rester cohérent avec le titre
+        if suffixe == "les bases":
+            niveau = "debutant"
+        elif suffixe == "niveau avancé":
+            niveau = "avance"
+        else:
+            niveau = random.choice(NIVEAUX)
         nb_modules = random.randint(3, 10)  # la structure varie d'un cours à l'autre
         avec_exercices = random.random() < 0.7  # certains cours n'ont aucun exercice
 

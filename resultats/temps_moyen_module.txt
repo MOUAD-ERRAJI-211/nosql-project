@@ -1,0 +1,162 @@
+--- 10 modules avec le temps moyen le plus élevé ---
+{
+  nb_apprenants: 146,
+  cours: 49,
+  titre_cours: 'Linux : mise en pratique',
+  module: 4,
+  temps_moyen_minutes: 173
+}
+{
+  nb_apprenants: 185,
+  cours: 49,
+  titre_cours: 'Linux : mise en pratique',
+  module: 1,
+  temps_moyen_minutes: 166.8
+}
+{
+  nb_apprenants: 85,
+  cours: 35,
+  titre_cours: 'Docker et conteneurs : niveau avancé',
+  module: 4,
+  temps_moyen_minutes: 162.6
+}
+{
+  nb_apprenants: 162,
+  cours: 59,
+  titre_cours: 'Excel avancé : les bases',
+  module: 4,
+  temps_moyen_minutes: 156.8
+}
+{
+  nb_apprenants: 134,
+  cours: 66,
+  titre_cours: 'Traitement du langage naturel : projets guidés',
+  module: 8,
+  temps_moyen_minutes: 154.5
+}
+{
+  nb_apprenants: 170,
+  cours: 88,
+  titre_cours: 'Python : niveau avancé',
+  module: 5,
+  temps_moyen_minutes: 153.4
+}
+{
+  nb_apprenants: 52,
+  cours: 60,
+  titre_cours: 'Visualisation de données : les bases',
+  module: 6,
+  temps_moyen_minutes: 150.2
+}
+{
+  nb_apprenants: 127,
+  cours: 49,
+  titre_cours: 'Linux : mise en pratique',
+  module: 6,
+  temps_moyen_minutes: 150.1
+}
+{
+  nb_apprenants: 210,
+  cours: 92,
+  titre_cours: 'Algorithmique : niveau avancé',
+  module: 3,
+  temps_moyen_minutes: 142.3
+}
+{
+  nb_apprenants: 173,
+  cours: 3,
+  titre_cours: 'Développement web : les bases',
+  module: 1,
+  temps_moyen_minutes: 142.2
+}
+
+--- Temps moyen par module du cours 1 (modules terminés) ---
+{
+  nb_apprenants: 213,
+  module: 1,
+  temps_moyen_minutes: 69.2
+}
+{
+  nb_apprenants: 202,
+  module: 2,
+  temps_moyen_minutes: 64.4
+}
+{
+  nb_apprenants: 182,
+  module: 3,
+  temps_moyen_minutes: 69.4
+}
+{
+  nb_apprenants: 169,
+  module: 4,
+  temps_moyen_minutes: 93.2
+}
+{
+  nb_apprenants: 152,
+  module: 5,
+  temps_moyen_minutes: 54.4
+}
+{
+  nb_apprenants: 136,
+  module: 6,
+  temps_moyen_minutes: 66.7
+}
+{
+  nb_apprenants: 127,
+  module: 7,
+  temps_moyen_minutes: 50.6
+}
+{
+  nb_apprenants: 113,
+  module: 8,
+  temps_moyen_minutes: 43.4
+}
+{
+  nb_apprenants: 96,
+  module: 9,
+  temps_moyen_minutes: 66.6
+}
+
+Durée prévue des modules du cours 1 :
+{
+  _id: 1,
+  titre: 'MongoDB : projets guidés',
+  modules: [
+    {
+      ordre: 1,
+      duree_prevue: 70
+    },
+    {
+      ordre: 2,
+      duree_prevue: 67
+    },
+    {
+      ordre: 3,
+      duree_prevue: 70
+    },
+    {
+      ordre: 4,
+      duree_prevue: 92
+    },
+    {
+      ordre: 5,
+      duree_prevue: 55
+    },
+    {
+      ordre: 6,
+      duree_prevue: 66
+    },
+    {
+      ordre: 7,
+      duree_prevue: 53
+    },
+    {
+      ordre: 8,
+      duree_prevue: 44
+    },
+    {
+      ordre: 9,
+      duree_prevue: 68
+    }
+  ]
+}

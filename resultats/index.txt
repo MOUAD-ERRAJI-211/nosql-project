@@ -1,0 +1,73 @@
+=== Requête : db.inscriptions.find({"cours":26,"statut":"abandonne"}) ===
+
+AVANT l'index :
+{
+  etapes: 'COLLSCAN',
+  nReturned: 91,
+  totalKeysExamined: 0,
+  totalDocsExamined: 14914,
+  executionTimeMillis: 9
+}
+
+APRÈS l'index { cours: 1, statut: 1 } :
+{
+  etapes: 'FETCH <- IXSCAN',
+  nReturned: 91,
+  totalKeysExamined: 91,
+  totalDocsExamined: 91,
+  executionTimeMillis: 1
+}
+
+=== Requête : db.soumissions.find({"quiz":325}) ===
+
+AVANT l'index :
+{
+  etapes: 'COLLSCAN',
+  nReturned: 150,
+  totalKeysExamined: 0,
+  totalDocsExamined: 39786,
+  executionTimeMillis: 17
+}
+
+APRÈS l'index { quiz: 1 } :
+{
+  etapes: 'FETCH <- IXSCAN',
+  nReturned: 150,
+  totalKeysExamined: 150,
+  totalDocsExamined: 150,
+  executionTimeMillis: 1
+}
+
+Index de la collection inscriptions :
+{
+  _id: 1
+}
+{
+  cours: 1,
+  statut: 1
+}
+{
+  statut: 1
+}
+{
+  apprenant: 1
+}
+
+Index de la collection soumissions :
+{
+  _id: 1
+}
+{
+  quiz: 1
+}
+{
+  apprenant: 1
+}
+
+Index de la collection quiz :
+{
+  _id: 1
+}
+{
+  cours: 1
+}

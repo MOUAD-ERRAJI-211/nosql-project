@@ -1,0 +1,167 @@
+Nombre de quiz : 395
+Nombre de soumissions : 39786
+Nombre de soumissions réussies : 25985
+
+--- 10 quiz les plus réussis ---
+{
+  nb_soumissions: 118,
+  nb_reussites: 118,
+  quiz: 162,
+  titre: 'Quiz Probabilités : projets guidés - module 1',
+  taux_reussite: 100,
+  score_moyen: 86.3
+}
+{
+  nb_soumissions: 76,
+  nb_reussites: 76,
+  quiz: 130,
+  titre: 'Quiz Analyse de données : cours complet - module 5',
+  taux_reussite: 100,
+  score_moyen: 91.3
+}
+{
+  nb_soumissions: 67,
+  nb_reussites: 67,
+  quiz: 131,
+  titre: 'Quiz Analyse de données : cours complet - module 7',
+  taux_reussite: 100,
+  score_moyen: 93.1
+}
+{
+  nb_soumissions: 52,
+  nb_reussites: 52,
+  quiz: 37,
+  titre: 'Quiz Vision par ordinateur : les bases - module 9',
+  taux_reussite: 100,
+  score_moyen: 83.9
+}
+{
+  nb_soumissions: 52,
+  nb_reussites: 52,
+  quiz: 260,
+  titre: 'Quiz Bases de données SQL : cours complet - module 1',
+  taux_reussite: 100,
+  score_moyen: 88
+}
+{
+  nb_soumissions: 45,
+  nb_reussites: 45,
+  quiz: 124,
+  titre: 'Quiz Sécurité des systèmes : niveau avancé - module 1',
+  taux_reussite: 100,
+  score_moyen: 87.4
+}
+{
+  nb_soumissions: 45,
+  nb_reussites: 45,
+  quiz: 133,
+  titre: 'Quiz Analyse de données : cours complet - module 9',
+  taux_reussite: 100,
+  score_moyen: 87
+}
+{
+  nb_soumissions: 36,
+  nb_reussites: 36,
+  quiz: 380,
+  titre: 'Quiz Algorithmique : cours complet - module 7',
+  taux_reussite: 100,
+  score_moyen: 80.6
+}
+{
+  nb_soumissions: 121,
+  nb_reussites: 120,
+  quiz: 346,
+  titre: 'Quiz Python : niveau avancé - module 8',
+  taux_reussite: 99.2,
+  score_moyen: 86.9
+}
+{
+  nb_soumissions: 88,
+  nb_reussites: 87,
+  quiz: 303,
+  titre: 'Quiz Excel avancé : niveau avancé - module 9',
+  taux_reussite: 98.9,
+  score_moyen: 86.6
+}
+
+--- 10 quiz les moins réussis ---
+{
+  nb_soumissions: 142,
+  nb_reussites: 15,
+  quiz: 273,
+  titre: 'Quiz Réseaux informatiques : niveau avancé - module 2',
+  taux_reussite: 10.6,
+  score_moyen: 38.2
+}
+{
+  nb_soumissions: 62,
+  nb_reussites: 7,
+  quiz: 294,
+  titre: 'Quiz Java : cours complet - module 7',
+  taux_reussite: 11.3,
+  score_moyen: 35.5
+}
+{
+  nb_soumissions: 69,
+  nb_reussites: 8,
+  quiz: 119,
+  titre: 'Quiz Traitement du langage naturel : niveau avancé - module 8',
+  taux_reussite: 11.6,
+  score_moyen: 35.7
+}
+{
+  nb_soumissions: 80,
+  nb_reussites: 10,
+  quiz: 16,
+  titre: 'Quiz MongoDB : mise en pratique - module 3',
+  taux_reussite: 12.5,
+  score_moyen: 37.3
+}
+{
+  nb_soumissions: 101,
+  nb_reussites: 13,
+  quiz: 14,
+  titre: 'Quiz MongoDB : mise en pratique - module 1',
+  taux_reussite: 12.9,
+  score_moyen: 36.1
+}
+{
+  nb_soumissions: 99,
+  nb_reussites: 13,
+  quiz: 117,
+  titre: 'Quiz Traitement du langage naturel : niveau avancé - module 6',
+  taux_reussite: 13.1,
+  score_moyen: 32.3
+}
+{
+  nb_soumissions: 121,
+  nb_reussites: 16,
+  quiz: 116,
+  titre: 'Quiz Traitement du langage naturel : niveau avancé - module 4',
+  taux_reussite: 13.2,
+  score_moyen: 34.1
+}
+{
+  nb_soumissions: 152,
+  nb_reussites: 21,
+  quiz: 272,
+  titre: 'Quiz Réseaux informatiques : niveau avancé - module 1',
+  taux_reussite: 13.8,
+  score_moyen: 37.8
+}
+{
+  nb_soumissions: 71,
+  nb_reussites: 10,
+  quiz: 330,
+  titre: 'Quiz Vision par ordinateur : mise en pratique - module 3',
+  taux_reussite: 14.1,
+  score_moyen: 36.3
+}
+{
+  nb_soumissions: 132,
+  nb_reussites: 19,
+  quiz: 328,
+  titre: 'Quiz Vision par ordinateur : mise en pratique - module 1',
+  taux_reussite: 14.4,
+  score_moyen: 36.7
+}

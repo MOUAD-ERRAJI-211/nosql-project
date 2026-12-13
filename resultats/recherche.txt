@@ -1,0 +1,135 @@
+
+--- Recherche : données visualisation ---
+Nombre de cours trouvés : 12
+{
+  _id: 60,
+  titre: 'Visualisation de données : les bases',
+  niveau: 'debutant',
+  tags: [
+    'visualisation de données',
+    'pratique',
+    'théorie'
+  ],
+  score: 3.9333333333333336
+}
+{
+  _id: 28,
+  titre: 'Visualisation de données : projets guidés',
+  niveau: 'intermediaire',
+  tags: [
+    'visualisation de données',
+    'certification',
+    'carrière',
+    'débutant'
+  ],
+  score: 3.85
+}
+{
+  _id: 84,
+  titre: 'Visualisation de données : niveau avancé',
+  niveau: 'avance',
+  tags: [
+    'visualisation de données',
+    'examen',
+    'projet',
+    'carrière'
+  ],
+  score: 3.85
+}
+{
+  _id: 52,
+  titre: 'Visualisation de données : cours complet',
+  niveau: 'avance',
+  tags: [
+    'visualisation de données',
+    'théorie'
+  ],
+  score: 3.840909090909091
+}
+{
+  _id: 50,
+  titre: 'Visualisation de données : mise en pratique',
+  niveau: 'intermediaire',
+  tags: [
+    'visualisation de données',
+    'certification',
+    'projet',
+    'pratique'
+  ],
+  score: 3.840909090909091
+}
+
+--- Recherche : "apprentissage automatique" ---
+Nombre de cours trouvés : 4
+{
+  _id: 56,
+  titre: 'Apprentissage automatique : les bases',
+  niveau: 'debutant',
+  tags: [
+    'apprentissage automatique',
+    'projet',
+    'pratique'
+  ],
+  score: 3.924242424242424
+}
+{
+  _id: 97,
+  titre: 'Apprentissage automatique : projets guidés',
+  niveau: 'intermediaire',
+  tags: [
+    'apprentissage automatique',
+    'avancé',
+    'carrière',
+    'projet'
+  ],
+  score: 3.85
+}
+{
+  _id: 34,
+  titre: 'Apprentissage automatique : niveau avancé',
+  niveau: 'avance',
+  tags: [
+    'apprentissage automatique',
+    'avancé',
+    'examen',
+    'carrière'
+  ],
+  score: 3.840909090909091
+}
+{
+  _id: 5,
+  titre: 'Apprentissage automatique : mise en pratique',
+  niveau: 'intermediaire',
+  tags: [
+    'apprentissage automatique',
+    'pratique',
+    'projet'
+  ],
+  score: 3.840909090909091
+}
+
+--- Recherche : docker -avancé ---
+Nombre de cours trouvés : 2
+{
+  _id: 75,
+  titre: 'Docker et conteneurs : projets guidés',
+  niveau: 'intermediaire',
+  tags: [
+    'docker et conteneurs',
+    'théorie',
+    'examen'
+  ],
+  score: 1.9204545454545454
+}
+{
+  _id: 48,
+  titre: 'Docker et conteneurs : mise en pratique',
+  niveau: 'debutant',
+  tags: [
+    'docker et conteneurs',
+    'certification',
+    'pratique',
+    'carrière'
+  ],
+  score: 1.9204545454545454
+}

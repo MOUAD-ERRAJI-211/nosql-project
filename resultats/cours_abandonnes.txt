@@ -1,0 +1,74 @@
+Nombre total d'abandons : 4150
+Nombre total d'inscriptions : 14914
+
+--- Top 10 des cours les plus abandonnés (en pourcentage) ---
+{
+  nb_inscriptions: 181,
+  nb_abandons: 102,
+  pourcentage_abandon: 56.4,
+  cours: 21,
+  titre: 'Git et GitHub : mise en pratique'
+}
+{
+  nb_inscriptions: 132,
+  nb_abandons: 74,
+  pourcentage_abandon: 56.1,
+  cours: 14,
+  titre: 'Deep learning : les bases'
+}
+{
+  nb_inscriptions: 54,
+  nb_abandons: 30,
+  pourcentage_abandon: 55.6,
+  cours: 68,
+  titre: 'Bases de données SQL : cours complet'
+}
+{
+  nb_inscriptions: 191,
+  nb_abandons: 96,
+  pourcentage_abandon: 50.3,
+  cours: 62,
+  titre: 'Git et GitHub : niveau avancé'
+}
+{
+  nb_inscriptions: 221,
+  nb_abandons: 111,
+  pourcentage_abandon: 50.2,
+  cours: 93,
+  titre: 'Communication professionnelle : cours complet'
+}
+{
+  nb_inscriptions: 102,
+  nb_abandons: 51,
+  pourcentage_abandon: 50,
+  cours: 38,
+  titre: 'Big Data avec Spark : niveau avancé'
+}
+{
+  nb_inscriptions: 80,
+  nb_abandons: 40,
+  pourcentage_abandon: 50,
+  cours: 46,
+  titre: 'Communication professionnelle : mise en pratique'
+}
+{
+  nb_inscriptions: 211,
+  nb_abandons: 101,
+  pourcentage_abandon: 47.9,
+  cours: 100,
+  titre: 'Gestion de projet agile : projets guidés'
+}
+{
+  nb_inscriptions: 65,
+  nb_abandons: 31,
+  pourcentage_abandon: 47.7,
+  cours: 63,
+  titre: 'Excel avancé : mise en pratique'
+}
+{
+  nb_inscriptions: 241,
+  nb_abandons: 111,
+  pourcentage_abandon: 46.1,
+  cours: 24,
+  titre: 'Analyse de données : niveau avancé'
+}

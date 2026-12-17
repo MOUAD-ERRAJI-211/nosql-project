@@ -3,7 +3,7 @@
 Binôme : Mouad Erraji et Abdelaziz Lahder
 Module : Bases de données NoSQL, Master Data & IA, INPT
 
-> **Usage de l'IA** : la partie 1 (MongoDB), sections 1 à 3 de ce rapport comprises, a été générée avec l'aide de Claude (IA d'Anthropic), puis relue et exécutée par Mouad. Tous les chiffres cités viennent de vraies exécutions ; les sorties complètes sont dans le dossier `resultats/`. La partie 2 (Redis) est à faire par Abdelaziz.
+> **Usage de l'IA** : la partie 1 (MongoDB), sections 1 à 3 de ce rapport comprises, a été générée avec l'aide de Claude (IA d'Anthropic), puis relue et exécutée par Mouad. La partie Redis et l'intégration MongoDB–Redis ont été réalisées avec l'aide de GitHub Copilot, puis testées et vérifiées par Abdelaziz. Les chiffres cités viennent d'exécutions réelles ; les sorties sont conservées dans `resultats/`.
 
 ---
 
@@ -353,31 +353,115 @@ Toutes les commandes ont été exécutées le 13 décembre 2026 avec Docker Desk
 
 ## 4. Partie Redis
 
-*À rédiger par Abdelaziz.* Les consignes sont dans `redis/LISEZ_MOI_PARTIE2.md`.
+Redis complète MongoDB pour les informations temporaires ou fréquemment modifiées qui doivent être lues rapidement. MongoDB conserve les données principales et historiques (cours, apprenants, inscriptions et soumissions) ; Redis sert ici au suivi en temps réel : sessions, reprise de lecture, classement et vues. Les identifiants entiers sont partagés entre les deux bases, ce qui facilite leur correspondance.
 
 ### 4.1 Sessions
 
-À rédiger par Abdelaziz.
+Les sessions sont stockées dans un hash `session:<id_apprenant>` avec l'identifiant de l'apprenant et la date/heure de début. `EXPIRE` leur donne une durée de vie de 1 800 secondes par défaut ; Redis les supprime ensuite automatiquement. `lire_session` utilise `HGETALL` et `TTL` pour renvoyer le contenu et le temps restant. Si la clé n'existe plus, on obtient un hash vide et un TTL de `-2`.
+
+```redis
+HSET session:42 apprenant 42 debut "2026-12-13 12:00:00"
+EXPIRE session:42 1800
+HGETALL session:42
+TTL session:42
+```
 
 ### 4.2 Reprise de lecture
 
-À rédiger par Abdelaziz.
+La position de lecture est conservée dans un hash `reprise:<id_apprenant>:<id_cours>`. Les champs `module` et `minute` indiquent où l'apprenant s'est arrêté. Un nouvel `HSET` remplace la position précédente ; `HGETALL` renvoie un dictionnaire vide si aucune reprise n'a été enregistrée.
+
+```redis
+HSET reprise:42:7 module 3 minute 12
+HGETALL reprise:42:7
+```
 
 ### 4.3 Classement par cours
 
-À rédiger par Abdelaziz.
+Chaque cours possède un sorted set `classement:<id_cours>` : l'identifiant de l'apprenant est le membre et son score correspond à ses points. `ZINCRBY` ajoute les points reçus. `ZREVRANGE` lit les dix meilleurs scores, tandis que `ZREVRANK` et `ZSCORE` donnent le rang et le score d'un apprenant. Le rang Redis commence à zéro ; le programme ajoute donc 1 pour renvoyer un rang commençant à 1. Un apprenant absent renvoie `(None, None)`.
+
+```redis
+ZINCRBY classement:7 100 42
+ZREVRANGE classement:7 0 9 WITHSCORES
+ZREVRANK classement:7 42
+ZSCORE classement:7 42
+```
 
 ### 4.4 Compteurs de vues
 
-À rédiger par Abdelaziz.
+Un compteur est une chaîne `vues:<id_cours>`, initialisée à zéro lors du chargement des cours. `INCR` ajoute atomiquement une vue ; `GET` récupère sa valeur, convertie en entier par Python. `charger_donnees_depart` lit les 100 cours de `data/cours.json`, crée leurs hashes `cours:<id>` avec `titre` et `nb_modules`, et initialise chaque compteur de vues.
+
+```redis
+HGETALL cours:7
+GET vues:7
+INCR vues:7
+GET vues:7
+```
+
+Les structures de données sont donc les hashes pour les cours, les sessions et les reprises, les sorted sets pour les classements, et les chaînes pour les compteurs. Les commandes `HSET`, `HGETALL`, `EXPIRE`, `TTL`, `ZINCRBY`, `ZREVRANGE`, `ZREVRANK`, `ZSCORE`, `SET`, `GET` et `INCR` sont utilisées par le programme.
+
+**Résultats réels.** Avec les conteneurs MongoDB et Redis du projet démarrés, `python redis/redis_partie2.py` a confirmé la connexion, la présence de 5 000 identifiants d'apprenants et de 100 cours. `python redis/test_partie2.py` s'est terminé par :
+
+```
+Résultat : 15 OK, 0 erreur(s)
+```
+
+La sortie des commandes de la partie Redis est conservée dans `resultats/redis_partie2.txt`. Les tests vérifient le chargement des cours et compteurs, la création et la lecture des sessions, les reprises, le top 10 et les rangs, ainsi que l'incrément et la lecture des vues.
+
+Quelques vérifications manuelles réelles avec `redis-cli` :
+
+```text
+> PING
+PONG
+> HGETALL cours:1
+titre
+MongoDB : projets guidés
+nb_modules
+9
+> GET vues:1
+5
+> ZREVRANK classement:50 43
+0
+> ZSCORE classement:50 43
+755
+```
+
+Le top 10 et le nombre de soumissions marquées sont consignés dans `resultats/synchronisation_mongodb.txt`.
+
+### 4.5 Intégration MongoDB–Redis
+
+L'intégration facultative lit la structure réelle des collections `soumissions` et `quiz`. Une soumission contient un `_id` MongoDB, `apprenant`, `quiz`, `cours`, `score`, `reussi` et `date` ; le cours est retrouvé à partir de `quiz.cours`, en reliant `soumissions.quiz` à `quiz._id`. Seules les soumissions avec `reussi: true` sont retenues. MongoDB reste en lecture seule : les identifiants d'apprenants et les scores sont envoyés dans Redis sous la clé existante `classement:<id_cours>`, avec `ZINCRBY`.
+
+Pour rendre les relances idempotentes, un script Lua côté Redis appelle `SADD` pour ajouter l'identifiant unique de la soumission à l'ensemble `synchronisation:soumissions:traitees`. `SADD` renvoie `1` uniquement si ce membre n'existait pas ; dans ce cas seulement, Lua appelle `ZINCRBY` pour incrémenter le classement. Le script Lua étant exécuté atomiquement par Redis, deux synchronisations concurrentes ne peuvent pas compter deux fois la même soumission. Si l'identifiant est déjà présent, le score n'est pas ajouté. Les marqueurs et les classements Redis doivent être conservés ensemble.
+
+```bash
+python redis/synchronisation_mongodb.py
+python redis/synchronisation_mongodb.py --cours 1 2 3
+python redis/test_synchronisation_mongodb.py
+```
+
+Le test d'intégration vérifie les connexions à MongoDB et Redis, compare les apports avec une agrégation MongoDB indépendante qui relie les quiz à leurs cours, confirme que chaque soumission réussie est marquée et relance la synchronisation pour détecter tout double comptage.
+
+**Résultats réels.** MongoDB et Redis ont répondu au test de connexion. Sur les 39 786 soumissions, 25 985 étaient réussies ; la première synchronisation en a ajouté 25 985 et la seconde zéro. Le test d'intégration a réussi ses 9 vérifications : connexions, correspondance des scores avec MongoDB, marquage des soumissions réussies, exclusion des échecs et absence de double comptage au second passage. Les 15 tests Redis initiaux restent à `15 OK, 0 erreur(s)`. Les sorties de synchronisation, de ces neuf vérifications et de Redis CLI sont dans `resultats/synchronisation_mongodb.txt`.
+
+Les trois classements affichés par l'exécution réelle sont :
+
+| Rang | Cours 50 : apprenant (points) | Cours 88 : apprenant (points) | Cours 66 : apprenant (points) |
+|---:|---:|---:|---:|
+| 1 | 43 (755) | 1300 (700) | 2865 (567) |
+| 2 | 1743 (750) | 4983 (683) | 806 (530) |
+| 3 | 792 (743) | 41 (683) | 803 (530) |
+| 4 | 832 (741) | 334 (683) | 435 (530) |
+| 5 | 1572 (741) | 1398 (683) | 3088 (530) |
+| 6 | 1809 (738) | 1202 (683) | 2624 (530) |
+| 7 | 2605 (735) | 1167 (683) | 4846 (517) |
+| 8 | 3187 (733) | 909 (667) | 33 (517) |
+| 9 | 1868 (733) | 4768 (667) | 3648 (514) |
+| 10 | 4533 (730) | 4388 (667) | 4152 (513) |
+
+**Pourquoi utiliser les deux bases ?** MongoDB convient aux documents métier détaillés et aux agrégations sur les données persistantes. Redis fournit des opérations rapides et directes pour l'état temporaire, les compteurs atomiques et les classements déjà triés. Les deux systèmes sont complémentaires : Redis ne remplace pas l'historique et les documents conservés dans MongoDB, et leurs identifiants communs relient le suivi temps réel aux données de la plateforme.
 
 ## 5. Conclusion et limites
 
-À compléter à la fin par les deux membres du binôme.
+Ce projet met en pratique deux modèles NoSQL complémentaires sur une plateforme de formation. MongoDB conserve les documents métier et leurs relations par identifiants, permet d'imbriquer les modules et leurs contenus dans les cours, et exécute les agrégations statistiques. Redis prend en charge les états éphémères et les opérations fréquentes : expiration des sessions, reprise de lecture, compteurs atomiques et classements triés. L'intégration des soumissions réussies illustre le transfert ciblé de données entre les deux bases, sans modifier la source MongoDB.
 
-Pistes déjà notées pour les limites :
-
-- les données sont générées au hasard : les tendances observées (cours difficiles, cours abandonnés) viennent des paramètres tirés lors de la génération, pas de vrais apprenants ;
-- les questions des quiz sont fictives (« Réponse A » à « Réponse D ») ;
-- un apprenant ne passe chaque quiz qu'une seule fois.
-- les tags secondaires sont tirés au hasard dans une liste, ce qui donne parfois des incohérences (un cours « les bases » avec le tag « avancé »).
+Les données sont toutefois synthétiques : les tendances observées dépendent des paramètres aléatoires de génération et ne décrivent pas de vrais apprenants. Les questions et réponses des quiz sont fictives, chaque apprenant ne passe chaque quiz qu'une seule fois, et les tags secondaires peuvent être incohérents avec le niveau d'un cours. Enfin, les scores Redis sont une projection recalculable de soumissions réussies ; dans cette version, la clé des identifiants déjà traités doit rester cohérente avec les sorted sets afin de garantir l'idempotence lors des relances.

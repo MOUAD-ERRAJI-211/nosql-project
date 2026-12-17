@@ -1,0 +1,32 @@
+Connexion à Redis : True
+Nombre d'apprenants dans data/ : 5000
+Nombre de cours dans data/ : 100
+Connexion à Redis : True
+
+--- 0. Chargement des données de départ ---
+[OK]     nombre de cours chargés : 100
+[OK]     titre dans le hash cours:1 : MongoDB : projets guidés
+[OK]     nb_modules dans le hash cours:1 : 9
+[OK]     compteur vues:1 après chargement : 0
+
+--- 1. Sessions ---
+[OK]     la session de l'apprenant 1 existe : True
+[OK]     TTL entre 1 et 60 secondes : True
+         contenu de la session : {'apprenant': '1', 'debut': '2026-12-13 23:10:58'} | TTL : 60
+[OK]     lire_session d'un apprenant non connecté : ({}, -2)
+
+--- 2. Reprise de lecture ---
+[OK]     reprise apprenant 1, cours 1 : {'module': '3', 'minute': '12'}
+[OK]     reprise après avoir avancé : {'module': '4', 'minute': '5'}
+[OK]     reprise d'un cours jamais commencé : {}
+
+--- 3. Classement du cours 1 ---
+[OK]     nouveau score de l'apprenant 3 : 130.0
+[OK]     top 10 du cours 1 : [(3, 130.0), (12, 120.0), (11, 110.0), (10, 100.0), (9, 90.0), (8, 80.0), (7, 70.0), (6, 60.0), (5, 50.0), (4, 40.0)]
+[OK]     rang et score de l'apprenant 12 : (2, 120.0)
+[OK]     rang d'un apprenant absent du classement : (None, None)
+
+--- 4. Compteur de vues du cours 1 ---
+[OK]     vues du cours 1 après 5 vues : 5
+
+Résultat : 15 OK, 0 erreur(s)

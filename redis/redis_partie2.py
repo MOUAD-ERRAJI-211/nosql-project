@@ -16,6 +16,7 @@
 
 import os
 import json
+from datetime import datetime
 
 import redis
 
@@ -54,8 +55,17 @@ def charger_donnees_depart():
       - mettre le compteur vues:<id> à 0 (commande SET vues:<id> 0).
     Renvoie le nombre de cours chargés."""
     cours = lire_cours()
-    # TODO (Abdelaziz)
-    return None
+    for cours_item in cours:
+        id_cours = cours_item["id"]
+        r.hset(
+            f"cours:{id_cours}",
+            mapping={
+                "titre": cours_item["titre"],
+                "nb_modules": cours_item["nb_modules"],
+            },
+        )
+        r.set(f"vues:{id_cours}", 0)
+    return len(cours)
 
 
 # ---------------------------------------------------------------
@@ -67,16 +77,23 @@ def creer_session(id_apprenant, duree_secondes=1800):
       - HSET session:<id_apprenant> apprenant <id> debut <date et heure>
       - EXPIRE session:<id_apprenant> <duree_secondes>
     (30 minutes par défaut). Après ce délai, Redis supprime la clé tout seul."""
-    # TODO (Abdelaziz)
-    return None
+    cle = f"session:{id_apprenant}"
+    r.hset(
+        cle,
+        mapping={
+            "apprenant": id_apprenant,
+            "debut": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        },
+    )
+    r.expire(cle, duree_secondes)
 
 
 def lire_session(id_apprenant):
     """Renvoie un couple (contenu de la session, temps restant en secondes).
       - HGETALL session:<id_apprenant>  -> dictionnaire (vide si la session a expiré)
       - TTL session:<id_apprenant>      -> secondes restantes (-2 si la clé n'existe plus)"""
-    # TODO (Abdelaziz)
-    return None
+    cle = f"session:{id_apprenant}"
+    return r.hgetall(cle), r.ttl(cle)
 
 
 # ---------------------------------------------------------------
@@ -87,8 +104,10 @@ def enregistrer_reprise(id_apprenant, id_cours, module, minute):
     """Mémorise où l'apprenant s'est arrêté dans un cours.
       - HSET reprise:<id_apprenant>:<id_cours> module <module> minute <minute>
     Si l'apprenant avance, on rappelle la fonction : les valeurs sont remplacées."""
-    # TODO (Abdelaziz)
-    return None
+    r.hset(
+        f"reprise:{id_apprenant}:{id_cours}",
+        mapping={"module": module, "minute": minute},
+    )
 
 
 def lire_reprise(id_apprenant, id_cours):
@@ -96,8 +115,7 @@ def lire_reprise(id_apprenant, id_cours):
     par exemple {"module": "3", "minute": "12"}.
       - HGETALL reprise:<id_apprenant>:<id_cours>
     Renvoie un dictionnaire vide si l'apprenant n'a jamais commencé le cours."""
-    # TODO (Abdelaziz)
-    return None
+    return r.hgetall(f"reprise:{id_apprenant}:{id_cours}")
 
 
 # ---------------------------------------------------------------
@@ -111,16 +129,16 @@ def ajouter_points(id_cours, id_apprenant, points):
     (si l'apprenant n'est pas encore dans le classement, il est ajouté).
     Pour fixer directement un score, on utiliserait ZADD classement:<id_cours> <score> <id_apprenant>.
     Renvoie le nouveau score."""
-    # TODO (Abdelaziz)
-    return None
+    return r.zincrby(
+        f"classement:{id_cours}", points, str(id_apprenant)
+    )
 
 
 def top10(id_cours):
     """Renvoie les 10 meilleurs apprenants d'un cours, du meilleur au moins bon,
     sous forme de liste de couples (id_apprenant, score).
       - ZREVRANGE classement:<id_cours> 0 9 WITHSCORES"""
-    # TODO (Abdelaziz)
-    return None
+    return r.zrevrange(f"classement:{id_cours}", 0, 9, withscores=True)
 
 
 def rang_apprenant(id_cours, id_apprenant):
@@ -128,8 +146,12 @@ def rang_apprenant(id_cours, id_apprenant):
       - ZREVRANK classement:<id_cours> <id_apprenant> -> 0 pour le premier, donc ajouter 1
       - ZSCORE   classement:<id_cours> <id_apprenant> -> score
     Renvoie (None, None) si l'apprenant n'est pas dans le classement."""
-    # TODO (Abdelaziz)
-    return None
+    cle = f"classement:{id_cours}"
+    rang = r.zrevrank(cle, str(id_apprenant))
+    if rang is None:
+        return None, None
+    score = r.zscore(cle, str(id_apprenant))
+    return rang + 1, score
 
 
 # ---------------------------------------------------------------
@@ -140,15 +162,13 @@ def ajouter_vue(id_cours):
     """Compte une vue de plus pour un cours.
       - INCR vues:<id_cours>
     Renvoie la nouvelle valeur du compteur."""
-    # TODO (Abdelaziz)
-    return None
+    return r.incr(f"vues:{id_cours}")
 
 
 def lire_vues(id_cours):
     """Renvoie le nombre de vues d'un cours (entier).
       - GET vues:<id_cours>  (la valeur est une chaîne, la convertir avec int)"""
-    # TODO (Abdelaziz)
-    return None
+    return int(r.get(f"vues:{id_cours}"))
 
 
 if __name__ == "__main__":

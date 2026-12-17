@@ -1,0 +1,110 @@
+Résultats réels de la synchronisation MongoDB–Redis
+====================================================
+
+Première synchronisation (exécution réelle, avant les tests d'intégration)
+----------------------------------------------------------------------------
+Commande : python redis/synchronisation_mongodb.py
+
+Connexion à MongoDB : True
+Connexion à Redis : True
+Soumissions réussies : 25985, ajoutées : 25985, déjà traitées : 0
+
+Top 10 du cours 50 :
+ 1. apprenant 43 - 755 points
+ 2. apprenant 1743 - 750 points
+ 3. apprenant 792 - 743 points
+ 4. apprenant 832 - 741 points
+ 5. apprenant 1572 - 741 points
+ 6. apprenant 1809 - 738 points
+ 7. apprenant 2605 - 735 points
+ 8. apprenant 3187 - 733 points
+ 9. apprenant 1868 - 733 points
+10. apprenant 4533 - 730 points
+
+Top 10 du cours 88 :
+ 1. apprenant 1300 - 700 points
+ 2. apprenant 4983 - 683 points
+ 3. apprenant 41 - 683 points
+ 4. apprenant 334 - 683 points
+ 5. apprenant 1398 - 683 points
+ 6. apprenant 1202 - 683 points
+ 7. apprenant 1167 - 683 points
+ 8. apprenant 909 - 667 points
+ 9. apprenant 4768 - 667 points
+10. apprenant 4388 - 667 points
+
+Top 10 du cours 66 :
+ 1. apprenant 2865 - 567 points
+ 2. apprenant 806 - 530 points
+ 3. apprenant 803 - 530 points
+ 4. apprenant 435 - 530 points
+ 5. apprenant 3088 - 530 points
+ 6. apprenant 2624 - 530 points
+ 7. apprenant 4846 - 517 points
+ 8. apprenant 33 - 517 points
+ 9. apprenant 3648 - 514 points
+10. apprenant 4152 - 513 points
+
+Synchronisation relancée (exécution réelle)
+-------------------------------------------
+Connexion à MongoDB : True
+Connexion à Redis : True
+Soumissions réussies : 25985, ajoutées : 0, déjà traitées : 25985
+Les tops 10 affichés sont restés identiques.
+
+Test d'intégration (exécution réelle)
+--------------------------------------
+Commande : python redis/test_synchronisation_mongodb.py
+
+[OK] connexion MongoDB
+[OK] connexion Redis
+[OK] les scores Redis correspondent aux nouveaux apports MongoDB
+[OK] chaque soumission réussie est marquée comme traitée
+[OK] les soumissions échouées restent exclues
+[OK] les scores Redis couvrent les totaux agrégés depuis MongoDB
+[OK] toutes les soumissions réussies ont été examinées
+[OK] la deuxième synchronisation ne double aucun score
+[OK] aucune soumission n'est ajoutée à nouveau
+Soumissions réussies : 25985; ajoutées au premier passage : 0; marqueurs Redis : 25985
+
+Vérifications manuelles en lecture seule avec redis-cli
+-------------------------------------------------------
+> PING
+PONG
+> HGETALL cours:1
+titre
+MongoDB : projets guidés
+nb_modules
+9
+> GET vues:1
+5
+> ZREVRANGE classement:50 0 9 WITHSCORES
+43
+755
+1743
+750
+792
+743
+832
+741
+1572
+741
+1809
+738
+2605
+735
+3187
+733
+1868
+733
+4533
+730
+> ZREVRANK classement:50 43
+0
+> ZSCORE classement:50 43
+755
+> SCARD synchronisation:soumissions:traitees
+25985
+
+Le test historique redis/test_partie2.py n'a pas été relancé sur ces classements :
+il supprime classement:1 pour initialiser son jeu de données de test.
